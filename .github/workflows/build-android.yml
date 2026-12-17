@@ -31,12 +31,12 @@ jobs:
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
 
-          SDKMANAGER="$(command -v sdkmanager || true)"
-          if [ -z "$SDKMANAGER" ] && [ -d "$SDK_ROOT/cmdline-tools" ]; then
-            SDKMANAGER="$(find "$SDK_ROOT/cmdline-tools" -maxdepth 3 -type f -name sdkmanager 2>/dev/null | sort -V | tail -n 1 || true)"
+          SDKMANAGER="$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(command -v sdkmanager || true)"
           fi
           if [ -z "$SDKMANAGER" ] || [ ! -x "$SDKMANAGER" ]; then
-            echo "ERROR: sdkmanager tidak ditemukan di $SDK_ROOT/cmdline-tools"
+            echo "ERROR: sdkmanager tidak ditemukan di $SDK_ROOT/cmdline-tools/latest/bin"
             exit 1
           fi
 
@@ -47,9 +47,15 @@ jobs:
 
           echo "Using SDK_ROOT=$SDK_ROOT"
           echo "Using SDKMANAGER=$SDKMANAGER"
-          set +o pipefail
-          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses > /dev/null
-          set -o pipefail
+          set +e +o pipefail
+          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses > /tmp/sdk_licenses.log 2>&1
+          LIC_RC=$?
+          set -e -o pipefail
+          tail -n 15 /tmp/sdk_licenses.log
+          if [ "$LIC_RC" -ne 0 ]; then
+            echo "ERROR: sdkmanager --licenses gagal (exit code $LIC_RC)"
+            exit "$LIC_RC"
+          fi
 
       - name: Install Android SDK platform
         run: sdkmanager "platforms;android-36-ext1" "build-tools;36.0.0"
