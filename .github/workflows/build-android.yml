@@ -58,7 +58,7 @@ jobs:
           fi
 
       - name: Install Android SDK platform
-        run: sdkmanager "platforms;android-36-ext1" "build-tools;36.0.0"
+        run: /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager "platforms;android-36-ext1" "build-tools;36.0.0"
 
       - name: Prepare debug signing key
         run: |
