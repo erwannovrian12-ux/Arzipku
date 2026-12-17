@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">Arzipku</string>
+    <string name="tagline">Brankas Dokumen Pribadi</string>
+    <string name="nav_home">Beranda</string>
+    <string name="nav_documents">Dokumen</string>
+    <string name="nav_add">Tambah</string>
+    <string name="nav_trash">Sampah</string>
+    <string name="nav_settings">Pengaturan</string>
+    <string name="onboarding_title">Brankas Pribadi di Google Drive Anda</string>
+    <string name="onboarding_subtitle">Simpan KTP, paspor, akta, dan berkas penting dengan enkripsi lokal. Dokumen hanya tersimpan di Google Drive Anda sendiri—tidak pernah dikirim ke server kami.</string>
+    <string name="sign_in_google">Masuk dengan Google</string>
+    <string name="retry">Coba lagi</string>
+    <string name="offline_banner">Mode Offline — Perubahan akan disinkronkan saat terhubung</string>
+    <string name="expiry_channel_name">Pengingat Masa Berlaku</string>
+    <string name="expiry_channel_desc">Notifikasi H-90, H-30, dan H-7 sebelum dokumen kedaluwarsa</string>
+    <string name="google_web_client_id" translatable="false">969449613157-mlr2fepbr7feettkf8t85kmore6r0ppn.apps.googleusercontent.com</string>
+</resources>

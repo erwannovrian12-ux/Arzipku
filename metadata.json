@@ -1,0 +1,8 @@
+{
+  "name": "Arzipku",
+  "description": "Brankas dokumen pribadi terenkripsi dengan penyimpanan langsung di Google Drive Anda.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

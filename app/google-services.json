@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "969449613157",
+    "project_id": "silken-acronym-517506-t6",
+    "storage_bucket": "silken-acronym-517506-t6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:969449613157:android:58beef9c3715659807638c",
+        "android_client_info": {
+          "package_name": "com.aistudio.arzipku.vaultx"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "969449613157-folbp997ie82fhlcltragpgnauks6n7l.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.aistudio.arzipku.vaultx",
+            "certificate_hash": "7da7ae73637a31c718556c7d9d000d51f804b94d"
+          }
+        },
+        {
+          "client_id": "969449613157-mlr2fepbr7feettkf8t85kmore6r0ppn.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDh3QOdExsRdeGYEx7MMem5vBA43F7X75E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "969449613157-mlr2fepbr7feettkf8t85kmore6r0ppn.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
